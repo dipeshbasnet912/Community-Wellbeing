@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Wellbeing Hub</title>
+  <style>
+    :root{
+      --primary:#2c7a7b;
+      --primary-dark:#1f5f60;
+      --bg:#f4f7f8;
+      --white:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --border:#d9e2e8;
+      --shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    img{
+      display:block;
+      width:100%;
+    }
+
+    button{
+      border:none;
+      font-family:inherit;
+      cursor:pointer;
+    }
+
+    .page{
+      width:100%;
+      overflow:hidden;
+    }
+
+    .container{
+      width:min(1200px, 92%);
+      margin:0 auto;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:48px;
+      padding:14px 24px;
+      border-radius:10px;
+      font-size:16px;
+      font-weight:700;
+      transition:0.3s;
+    }
+
+    .btn-primary{
+      background:var(--primary);
+      color:#fff;
+    }
+
+    .btn-primary:hover{
+      background:var(--primary-dark);
+    }
+
+    .btn-outline{
+      background:transparent;
+      color:var(--primary);
+      border:2px solid var(--primary);
+    }
+
+    .btn-outline:hover{
+      background:var(--primary);
+      color:#fff;
+    }
+
+    header{
+      background:#fff;
+      box-shadow:0 4px 18px rgba(0,0,0,0.06);
+      position:sticky;
+      top:0;
+      z-index:999;
+    }
+
+    .navbar{
+      min-height:84px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      position:relative;
+    }
+
+    .logo{
+      font-size:clamp(28px, 3vw, 42px);
+      font-weight:800;
+      color:var(--primary);
+    }
+
+    .menu-toggle{
+      display:none;
+      background:var(--primary);
+      color:#fff;
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .nav-links button{
+      background:transparent;
+      padding:12px 18px;
+      border-radius:10px;
+      color:var(--text);
+      font-size:16px;
+      font-weight:700;
+      transition:0.3s;
+      min-height:46px;
+    }
+
+    .nav-links button:hover,
+    .nav-links button.active{
+      background:var(--primary);
+      color:#fff;
+    }
+
+    .hero{
+      padding:80px 0;
+      background:linear-gradient(135deg, rgba(44,122,123,0.15), rgba(237,137,54,0.10));
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr 0.9fr;
+      align-items:center;
+      gap:50px;
+    }
+
+    .hero h1{
+      font-size:clamp(34px, 5vw, 64px);
+      line-height:1.12;
+      color:var(--primary-dark);
+      margin-bottom:24px;
+      font-weight:800;
+      letter-spacing:-1px;
+    }
+
+    .hero p{
+      font-size:clamp(16px, 2vw, 22px);
+      line-height:1.7;
+      color:var(--muted);
+      margin-bottom:34px;
+      max-width:600px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .hero-image{
+      background:#fff;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      min-height:320px;
+      height:100%;
+    }
+
+    .hero-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    section{
+      padding:80px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:clamp(30px, 4vw, 46px);
+      color:var(--primary-dark);
+      margin-bottom:14px;
+      font-weight:800;
+    }
+
+    .section-subtitle{
+      text-align:center;
+      color:var(--muted);
+      font-size:clamp(15px, 2vw, 20px);
+      line-height:1.7;
+      max-width:760px;
+      margin:0 auto 50px;
+    }
+
+    .card-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:28px;
+    }
+
+    .card{
+      background:#fff;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+    }
+
+    .card img{
+      width:100%;
+      height:240px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:26px;
+    }
+
+    .badge{
+      display:inline-block;
+      background:rgba(44,122,123,0.12);
+      color:var(--primary-dark);
+      padding:7px 14px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:700;
+      margin-bottom:16px;
+    }
+
+    .card h3{
+      font-size:26px;
+      color:var(--primary-dark);
+      margin-bottom:10px;
+    }
+
+    .card p{
+      font-size:17px;
+      line-height:1.7;
+      color:var(--muted);
+      margin-bottom:20px;
+    }
+
+    .accordion{
+      width:min(900px, 100%);
+      margin:0 auto;
+      display:grid;
+      gap:18px;
+    }
+
+    .accordion-item{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:16px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.05);
+      overflow:hidden;
+    }
+
+    .accordion-header{
+      width:100%;
+      background:#fff;
+      padding:24px 26px;
+      font-size:22px;
+      font-weight:700;
+      text-align:left;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .accordion-header:hover{
+      background:#f9fbfc;
+    }
+
+    .accordion-content{
+      display:none;
+      padding:0 26px 24px;
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.7;
+    }
+
+    .accordion-item.active .accordion-content{
+      display:block;
+    }
+
+    .booking-box{
+      width:min(1000px, 100%);
+      margin:0 auto;
+      background:#fff;
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:34px;
+    }
+
+    .progress{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:12px;
+      margin-bottom:32px;
+    }
+
+    .progress-step{
+      text-align:center;
+      padding:16px 10px;
+      border-radius:12px;
+      background:#dfe7ec;
+      color:#64748b;
+      font-weight:700;
+      font-size:17px;
+    }
+
+    .progress-step.active{
+      background:var(--primary);
+      color:#fff;
+    }
+
+    .progress-step.done{
+      background:#2e8b57;
+      color:#fff;
+    }
+
+    .booking-step{
+      display:none;
+    }
+
+    .booking-step.active{
+      display:block;
+    }
+
+    .booking-step h3{
+      font-size:clamp(24px, 3vw, 34px);
+      color:var(--primary-dark);
+      margin-bottom:12px;
+    }
+
+    .booking-text{
+      color:var(--muted);
+      font-size:18px;
+      margin-bottom:22px;
+    }
+
+    .service-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:18px;
+      margin-bottom:10px;
+    }
+
+    .service-card{
+      background:#fff;
+      border:2px solid var(--border);
+      border-radius:16px;
+      padding:22px;
+      min-height:150px;
+      transition:0.25s;
+      cursor:pointer;
+      user-select:none;
+    }
+
+    .service-card:hover,
+    .service-card.selected{
+      border-color:var(--primary);
+      background:#eaf7f7;
+      box-shadow:0 8px 18px rgba(0,0,0,0.05);
+    }
+
+    .service-card h4{
+      font-size:22px;
+      color:var(--primary-dark);
+      margin-bottom:8px;
+    }
+
+    .service-card p{
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.6;
+    }
+
+    .form-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    .form-group{
+      margin-bottom:20px;
+    }
+
+    .form-group label{
+      display:block;
+      font-weight:700;
+      font-size:16px;
+      margin-bottom:8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea{
+      width:100%;
+      padding:14px 16px;
+      border:1px solid var(--border);
+      border-radius:10px;
+      font-size:16px;
+      outline:none;
+      font-family:inherit;
+      background:#fff;
+    }
+
+    .form-group textarea{
+      min-height:150px;
+      resize:vertical;
+    }
+
+    .form-actions{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:8px;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .error{
+      color:#c0392b;
+      font-weight:700;
+      margin:12px 0;
+      font-size:15px;
+      min-height:22px;
+    }
+
+    .summary-box{
+      background:#f8fbfc;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:24px;
+      font-size:18px;
+      line-height:2;
+    }
+
+    .success-box{
+      margin-top:20px;
+      background:#e9f8ee;
+      border:1px solid #b6e0c4;
+      color:#1f6f42;
+      border-radius:12px;
+      padding:16px;
+      font-weight:700;
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:460px 1fr;
+      gap:40px;
+    }
+
+    .info-box,
+    .form-box{
+      background:#fff;
+      border-radius:20px;
+      padding:32px 24px;
+      box-shadow:var(--shadow);
+      min-height:520px;
+    }
+
+    .info-box h3,
+    .form-box h3{
+      font-size:30px;
+      color:var(--primary-dark);
+      margin-bottom:26px;
+    }
+
+    .info-box p{
+      font-size:18px;
+      color:var(--muted);
+      margin-bottom:16px;
+      line-height:1.9;
+    }
+
+    footer{
+      background:var(--primary-dark);
+      color:#fff;
+      text-align:center;
+      padding:28px 0;
+      font-size:16px;
+    }
+
+    @media (max-width: 992px){
+      .hero-grid,
+      .card-grid,
+      .service-grid,
+      .contact-grid,
+      .form-row{
+        grid-template-columns:1fr;
+      }
+
+      .hero-image{
+        min-height:280px;
+      }
+
+      .progress{
+        grid-template-columns:repeat(2, 1fr);
+      }
+
+      .card h3{
+        font-size:22px;
+      }
+
+      .accordion-header{
+        font-size:18px;
+        padding:18px 18px;
+      }
+
+      .accordion-content{
+        padding:0 18px 18px;
+        font-size:16px;
+      }
+    }
+
+    @media (max-width: 768px){
+      .container{
+        width:min(100%, 92%);
+      }
+
+      .navbar{
+        min-height:76px;
+      }
+
+      .menu-toggle{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+      }
+
+      .nav-links{
+        display:none;
+        position:absolute;
+        top:76px;
+        right:0;
+        width:220px;
+        flex-direction:column;
+        align-items:stretch;
+        background:#fff;
+        padding:12px;
+        border-radius:14px;
+        box-shadow:var(--shadow);
+      }
+
+      .nav-links.show{
+        display:flex;
+      }
+
+      .nav-links button{
+        width:100%;
+        text-align:left;
+      }
+
+      .hero{
+        padding:50px 0;
+      }
+
+      section{
+        padding:50px 0;
+      }
+
+      .hero-buttons{
+        flex-direction:column;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+      .card img{
+        height:200px;
+      }
+
+      .booking-box,
+      .info-box,
+      .form-box{
+        padding:20px 16px;
+      }
+
+      .progress{
+        grid-template-columns:1fr;
+      }
+
+      .progress-step{
+        font-size:15px;
+      }
+
+      .service-card h4{
+        font-size:18px;
+      }
+
+      .service-card p,
+      .card p,
+      .info-box p{
+        font-size:15px;
+      }
+
+      .form-actions{
+        flex-direction:column;
+      }
+
+      .form-actions .btn{
+        width:100%;
+      }
+
+      .summary-box{
+        font-size:15px;
+        line-height:1.8;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="container navbar">
+        <div class="logo">Wellbeing Hub</div>
+
+        <button class="menu-toggle" id="menuToggle" type="button">Menu</button>
+
+        <div class="nav-links" id="navLinks">
+          <button class="active" type="button" data-target="home">Home</button>
+          <button type="button" data-target="services">Services</button>
+          <button type="button" data-target="directory">Directory</button>
+          <button type="button" data-target="events">Events</button>
+          <button type="button" data-target="booking">Booking</button>
+          <button type="button" data-target="news">News</button>
+          <button type="button" data-target="contact">Contact</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <h1>Community Wellbeing Hub for Health, Support and Local Connection</h1>
+          <p>
+            Discover trusted wellbeing services, join community workshops, register for local events,
+            read inspiring success stories, and contact support teams through one simple website.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" type="button" id="exploreBtn">Explore Services</button>
+            <button class="btn btn-outline" type="button" id="bookHeroBtn">Book an Event</button>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1400&q=80" alt="Community support meeting">
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">
+          Browse services quickly using clear cards that help users recognise options without confusion.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=1200&q=80" alt="Mental health support">
+            <div class="card-content">
+              <span class="badge">Mental Health</span>
+              <h3>Mental Health Support</h3>
+              <p>Access counselling, emotional wellbeing support, mindfulness guidance, and local peer groups.</p>
+              <button class="btn btn-primary service-book-btn" type="button" data-service="Mental Health Support">Book This Service</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80" alt="Physical activity programme">
+            <div class="card-content">
+              <span class="badge">Physical Activity</span>
+              <h3>Physical Activity Programme</h3>
+              <p>Join yoga sessions, walking groups, exercise activities, and community movement classes.</p>
+              <button class="btn btn-primary service-book-btn" type="button" data-service="Physical Activity Programme">Book This Service</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=80" alt="Family support session">
+            <div class="card-content">
+              <span class="badge">Family Support</span>
+              <h3>Family Support Session</h3>
+              <p>Get help with parenting advice, family wellbeing, youth support, and local guidance resources.</p>
+              <button class="btn btn-primary service-book-btn" type="button" data-service="Family Support Session">Book This Service</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="directory">
+      <div class="container">
+        <h2 class="section-title">Service Directory</h2>
+        <p class="section-subtitle">
+          Open each section to read more about the support available in your community.
+        </p>
+
+        <div class="accordion">
+          <div class="accordion-item active">
+            <button class="accordion-header" type="button">
+              <span>Mental Health Services</span><span>+</span>
+            </button>
+            <div class="accordion-content">
+              Includes counselling, stress support, guided wellbeing activities, anxiety support groups,
+              and local emotional health referrals for residents.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header" type="button">
+              <span>Physical Activity and Fitness</span><span>+</span>
+            </button>
+            <div class="accordion-content">
+              Includes yoga, stretching, chair exercise sessions, walking clubs, and fitness workshops
+              designed for different age groups and abilities.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header" type="button">
+              <span>Family and Social Support</span><span>+</span>
+            </button>
+            <div class="accordion-content">
+              Includes family guidance, youth activities, community connection programmes, and support
+              for carers, parents, and local households.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events">
+      <div class="container">
+        <h2 class="section-title">Upcoming Events</h2>
+        <p class="section-subtitle">
+          View workshops and activities, then register in a few simple steps.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80" alt="Wellbeing workshop">
+            <div class="card-content">
+              <span class="badge">15 April 2026</span>
+              <h3>Wellbeing Workshop</h3>
+              <p>Time: 10:00 AM<br>Location: Community Hall<br>Learn practical wellbeing techniques and meet local support teams.</p>
+              <button class="btn btn-primary event-register-btn" type="button" data-service="Mental Health Support">Register Now</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80" alt="Yoga session">
+            <div class="card-content">
+              <span class="badge">18 April 2026</span>
+              <h3>Gentle Yoga Session</h3>
+              <p>Time: 2:00 PM<br>Location: Wellness Studio<br>Enjoy a calm beginner-friendly class focused on breathing and movement.</p>
+              <button class="btn btn-primary event-register-btn" type="button" data-service="Physical Activity Programme">Register Now</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80" alt="Family support meetup">
+            <div class="card-content">
+              <span class="badge">22 April 2026</span>
+              <h3>Family Support Meet-up</h3>
+              <p>Time: 11:30 AM<br>Location: Hub Meeting Room<br>Connect with other families and access guidance from support staff.</p>
+              <button class="btn btn-primary event-register-btn" type="button" data-service="Family Support Session">Register Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="container">
+        <h2 class="section-title">Book an Event</h2>
+        <p class="section-subtitle">
+          A simple multi-step booking form designed for both desktop and mobile.
+        </p>
+
+        <div class="booking-box">
+          <div class="progress">
+            <div class="progress-step active" id="indicator1">Step 1: Service</div>
+            <div class="progress-step" id="indicator2">Step 2: Date</div>
+            <div class="progress-step" id="indicator3">Step 3: Details</div>
+            <div class="progress-step" id="indicator4">Step 4: Confirm</div>
+          </div>
+
+          <div class="booking-step active" id="step1">
+            <h3>Select a Service</h3>
+            <p class="booking-text">Click or tap one service card below.</p>
+
+            <div class="service-grid">
+              <div class="service-card" data-service="Mental Health Support">
+                <h4>Mental Health Support</h4>
+                <p>Counselling, emotional wellbeing, and guided support sessions.</p>
+              </div>
+
+              <div class="service-card" data-service="Physical Activity Programme">
+                <h4>Physical Activity Programme</h4>
+                <p>Yoga, exercise sessions, and movement-focused workshops.</p>
+              </div>
+
+              <div class="service-card" data-service="Family Support Session">
+                <h4>Family Support Session</h4>
+                <p>Advice, practical guidance, and local support for families.</p>
+              </div>
+            </div>
+
+            <div class="error" id="error1"></div>
+
+            <div class="form-actions">
+              <div></div>
+              <button class="btn btn-primary" type="button" id="next1">Next</button>
+            </div>
+          </div>
+
+          <div class="booking-step" id="step2">
+            <h3>Choose Date and Time</h3>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookingDate">Event Date</label>
+                <input type="date" id="bookingDate">
+              </div>
+
+              <div class="form-group">
+                <label for="bookingTime">Preferred Time</label>
+                <select id="bookingTime">
+                  <option value="">Select a time</option>
+                  <option>10:00 AM</option>
+                  <option>12:00 PM</option>
+                  <option>2:00 PM</option>
+                  <option>4:00 PM</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="error" id="error2"></div>
+
+            <div class="form-actions">
+              <button class="btn btn-outline" type="button" id="back2">Back</button>
+              <button class="btn btn-primary" type="button" id="next2">Next</button>
+            </div>
+          </div>
+
+          <div class="booking-step" id="step3">
+            <h3>Your Details</h3>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" placeholder="Enter your full name">
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="Enter your phone number">
+            </div>
+
+            <div class="error" id="error3"></div>
+
+            <div class="form-actions">
+              <button class="btn btn-outline" type="button" id="back3">Back</button>
+              <button class="btn btn-primary" type="button" id="next3">Next</button>
+            </div>
+          </div>
+
+          <div class="booking-step" id="step4">
+            <h3>Confirm Your Booking</h3>
+
+            <div class="summary-box">
+              <p><strong>Service:</strong> <span id="summaryService"></span></p>
+              <p><strong>Date:</strong> <span id="summaryDate"></span></p>
+              <p><strong>Time:</strong> <span id="summaryTime"></span></p>
+              <p><strong>Name:</strong> <span id="summaryName"></span></p>
+              <p><strong>Email:</strong> <span id="summaryEmail"></span></p>
+              <p><strong>Phone:</strong> <span id="summaryPhone"></span></p>
+            </div>
+
+            <div class="form-actions" style="margin-top:20px;">
+              <button class="btn btn-outline" type="button" id="back4">Back</button>
+              <button class="btn btn-primary" type="button" id="submitBookingBtn">Submit Booking</button>
+            </div>
+
+            <div id="bookingSuccess"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="container">
+        <h2 class="section-title">Community News and Success Stories</h2>
+        <p class="section-subtitle">
+          Read positive updates from the hub and local residents.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="Residents at event">
+            <div class="card-content">
+              <span class="badge">Success Story</span>
+              <h3>Residents Completed a Wellbeing Challenge</h3>
+              <p>More than 60 residents joined a local challenge and reported improved motivation and confidence.</p>
+              <button class="btn btn-outline learn-more-btn" type="button">Learn More</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1200&q=80" alt="Volunteers helping">
+            <div class="card-content">
+              <span class="badge">Community News</span>
+              <h3>New Volunteer Support Group Launched</h3>
+              <p>A new peer support group is helping reduce loneliness and improve community connection.</p>
+              <button class="btn btn-outline learn-more-btn" type="button">Learn More</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="Family advice session">
+            <div class="card-content">
+              <span class="badge">Hub Update</span>
+              <h3>Family Advice Sessions Received Great Feedback</h3>
+              <p>Parents praised the simple booking process and friendly support available through the hub website.</p>
+              <button class="btn btn-outline learn-more-btn" type="button">Learn More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-subtitle">
+          Reach out for support, questions, or more information about our services.
+        </p>
+
+        <div class="contact-grid">
+          <div class="info-box">
+            <h3>Support Information</h3>
+            <p><strong>Address:</strong> 25 Community Lane, London</p>
+            <p><strong>Email:</strong> support@wellbeinghub.org</p>
+            <p><strong>Phone:</strong> +44 20 1234 5678</p>
+            <p><strong>Opening Hours:</strong> Monday to Friday, 9:00 AM to 5:00 PM</p>
+            <p><strong>Help Type:</strong> Mental health, physical wellbeing, family guidance, and event registration.</p>
+          </div>
+
+          <div class="form-box">
+            <h3>Send a Message</h3>
+
+            <div class="form-group">
+              <label for="contactName">Name</label>
+              <input type="text" id="contactName" placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" placeholder="Write your message"></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="button" id="sendMessageBtn">Send Message</button>
+            <div id="contactSuccess"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 Community Wellbeing Hub. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let selectedService = "";
+
+    function setActiveNavById(id){
+      document.querySelectorAll(".nav-links button").forEach(btn => btn.classList.remove("active"));
+      document.querySelectorAll(".nav-links button").forEach(btn => {
+        if(btn.dataset.target === id){
+          btn.classList.add("active");
+        }
+      });
+    }
+
+    function closeMobileMenu(){
+      const navLinks = document.getElementById("navLinks");
+      navLinks.classList.remove("show");
+    }
+
+    function goToSection(id){
+      const target = document.getElementById(id);
+      if(target){
+        target.scrollIntoView({behavior:"smooth", block:"start"});
+        setActiveNavById(id);
+        closeMobileMenu();
+      }
+    }
+
+    function chooseService(card){
+      document.querySelectorAll(".service-card").forEach(c => c.classList.remove("selected"));
+      card.classList.add("selected");
+      selectedService = card.dataset.service;
+      document.getElementById("error1").textContent = "";
+    }
+
+    function selectServiceByName(serviceName){
+      document.querySelectorAll(".service-card").forEach(card => {
+        if(card.dataset.service === serviceName){
+          card.classList.add("selected");
+          selectedService = serviceName;
+        }else{
+          card.classList.remove("selected");
+        }
+      });
+      document.getElementById("error1").textContent = "";
+    }
+
+    function showStep(step){
+      document.querySelectorAll(".booking-step").forEach(s => s.classList.remove("active"));
+      const activeStep = document.getElementById("step" + step);
+      if(activeStep){
+        activeStep.classList.add("active");
+      }
+
+      for(let i = 1; i <= 4; i++){
+        const box = document.getElementById("indicator" + i);
+        box.classList.remove("active", "done");
+        if(i < step){
+          box.classList.add("done");
+        }else if(i === step){
+          box.classList.add("active");
+        }
+      }
+    }
+
+    function nextStep(current){
+      if(current === 1){
+        if(selectedService === ""){
+          document.getElementById("error1").textContent = "Please select a service.";
+          return;
+        }
+      }
+
+      if(current === 2){
+        const date = document.getElementById("bookingDate").value;
+        const time = document.getElementById("bookingTime").value;
+        if(date === "" || time === ""){
+          document.getElementById("error2").textContent = "Please select both date and time.";
+          return;
+        }
+        document.getElementById("error2").textContent = "";
+      }
+
+      if(current === 3){
+        const name = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+
+        if(name === "" || email === "" || phone === ""){
+          document.getElementById("error3").textContent = "Please complete all personal details.";
+          return;
+        }
+
+        document.getElementById("error3").textContent = "";
+        document.getElementById("summaryService").textContent = selectedService;
+        document.getElementById("summaryDate").textContent = document.getElementById("bookingDate").value;
+        document.getElementById("summaryTime").textContent = document.getElementById("bookingTime").value;
+        document.getElementById("summaryName").textContent = name;
+        document.getElementById("summaryEmail").textContent = email;
+        document.getElementById("summaryPhone").textContent = phone;
+      }
+
+      showStep(current + 1);
+    }
+
+    function prevStep(current){
+      showStep(current - 1);
+    }
+
+    function submitBooking(){
+      document.getElementById("bookingSuccess").innerHTML =
+        '<div class="success-box">Your booking has been submitted successfully.</div>';
+    }
+
+    function sendContactMessage(){
+      const name = document.getElementById("contactName").value.trim();
+      const email = document.getElementById("contactEmail").value.trim();
+      const message = document.getElementById("contactMessage").value.trim();
+      const output = document.getElementById("contactSuccess");
+
+      if(name === "" || email === "" || message === ""){
+        output.innerHTML = '<div class="error">Please fill in all fields.</div>';
+        return;
+      }
+
+      output.innerHTML = '<div class="success-box">Your message has been sent successfully.</div>';
+      document.getElementById("contactName").value = "";
+      document.getElementById("contactEmail").value = "";
+      document.getElementById("contactMessage").value = "";
+    }
+
+    document.querySelectorAll(".nav-links button").forEach(button => {
+      button.addEventListener("click", function(){
+        goToSection(this.dataset.target);
+      });
+    });
+
+    document.getElementById("exploreBtn").addEventListener("click", function(){
+      goToSection("services");
+    });
+
+    document.getElementById("bookHeroBtn").addEventListener("click", function(){
+      goToSection("booking");
+    });
+
+    document.querySelectorAll(".accordion-header").forEach(button => {
+      button.addEventListener("click", function(){
+        this.parentElement.classList.toggle("active");
+      });
+    });
+
+    document.querySelectorAll(".service-card").forEach(card => {
+      card.addEventListener("click", function(){
+        chooseService(this);
+      });
+    });
+
+    document.querySelectorAll(".service-book-btn").forEach(button => {
+      button.addEventListener("click", function(){
+        selectServiceByName(this.dataset.service);
+        goToSection("booking");
+        showStep(1);
+      });
+    });
+
+    document.querySelectorAll(".event-register-btn").forEach(button => {
+      button.addEventListener("click", function(){
+        selectServiceByName(this.dataset.service);
+        goToSection("booking");
+        showStep(1);
+      });
+    });
+
+    document.querySelectorAll(".learn-more-btn").forEach(button => {
+      button.addEventListener("click", function(){
+        goToSection("contact");
+      });
+    });
+
+    document.getElementById("next1").addEventListener("click", function(){ nextStep(1); });
+    document.getElementById("next2").addEventListener("click", function(){ nextStep(2); });
+    document.getElementById("next3").addEventListener("click", function(){ nextStep(3); });
+
+    document.getElementById("back2").addEventListener("click", function(){ prevStep(2); });
+    document.getElementById("back3").addEventListener("click", function(){ prevStep(3); });
+    document.getElementById("back4").addEventListener("click", function(){ prevStep(4); });
+
+    document.getElementById("submitBookingBtn").addEventListener("click", submitBooking);
+    document.getElementById("sendMessageBtn").addEventListener("click", sendContactMessage);
+
+    document.getElementById("menuToggle").addEventListener("click", function(){
+      document.getElementById("navLinks").classList.toggle("show");
+    });
+  </script>
+</body>
+</html>
